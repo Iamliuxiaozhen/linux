@@ -100,6 +100,14 @@ static void quirk_disable_psr2(struct intel_display *display)
 	drm_info(display->drm, "PSR2 support not currently available for this setup, applying disable PSR2 quirk\n");
 }
 
+static void quirk_disable_psr(struct intel_dp *intel_dp)
+{
+	struct intel_display *display = to_intel_display(intel_dp);
+
+	intel_set_dpcd_quirk(intel_dp, QUIRK_DISABLE_PSR);
+	drm_info(display->drm, "Applying disable PSR quirk\n");
+}
+
 struct intel_quirk {
 	int device;
 	int subsystem_vendor;
@@ -288,6 +296,14 @@ static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
 		.subsystem_device = 0x0dba,
 		.sink_oui = SINK_OUI(0x00, 0x22, 0xb9),
 		.hook = quirk_disable_edp_panel_replay,
+	},
+	/* Lenovo ThinkPad P15 Gen 1 */
+	{
+		.device = 0x9bc4,
+		.subsystem_vendor = 0x17aa,
+		.subsystem_device = 0x22b8,
+		.sink_oui = SINK_OUI(0x38, 0xec, 0x11),
+		.hook = quirk_disable_psr,
 	},
 };
 
